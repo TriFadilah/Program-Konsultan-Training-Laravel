@@ -14,7 +14,11 @@ class CreateTrainerTable extends Migration
     public function up()
     {
         Schema::create('trainer', function (Blueprint $table) {
-            $table->id();
+            $table->bigIncrements('trainer_id'); // Primary Key
+            $table->string('nama_trainer');
+            $table->string('email')->unique();
+            $table->string('no_hp');
+            $table->string('keahlian');
             $table->timestamps();
         });
     }

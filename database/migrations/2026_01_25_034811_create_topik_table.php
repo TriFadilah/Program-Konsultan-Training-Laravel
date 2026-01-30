@@ -14,10 +14,15 @@ class CreateTopikTable extends Migration
     public function up()
     {
         Schema::create('topik', function (Blueprint $table) {
-            $table->id();
+            $table->bigIncrements('topik_id'); 
+            $table->string('nama_topik');
+            $table->text('deskripsi')->nullable();
             $table->timestamps();
         });
     }
+
+
+
 
     /**
      * Reverse the migrations.

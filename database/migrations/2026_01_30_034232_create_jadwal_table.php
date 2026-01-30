@@ -14,7 +14,12 @@ class CreateJadwalTable extends Migration
     public function up()
     {
         Schema::create('jadwal', function (Blueprint $table) {
-            $table->id();
+            $table->bigIncrements('jadwal_id');
+            $table->foreignId('training_id')->references('training_id')->on('training');
+            $table->date('tanggal');
+            $table->time('jam_mulai');
+            $table->time('jam_selesai');
+            $table->string('lokasi');
             $table->timestamps();
         });
     }

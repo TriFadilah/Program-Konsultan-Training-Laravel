@@ -14,7 +14,15 @@ class CreateDaftarTable extends Migration
     public function up()
     {
         Schema::create('daftar', function (Blueprint $table) {
-            $table->id();
+            $table->bigIncrements('daftar_id');
+            $table->foreignId('training_id')->references('training_id')->on('training')->onDelete('cascade');
+            $table->string('nama_peserta');
+            $table->string('email');
+            $table->string('no_hp');
+            $table->string('instansi');
+            $table->enum('status', ['pending', 'diterima', 'ditolak'])->default('pending');
+            $table->text('catatan_admin')->nullable();
+            $table->date('tanggal_daftar');
             $table->timestamps();
         });
     }

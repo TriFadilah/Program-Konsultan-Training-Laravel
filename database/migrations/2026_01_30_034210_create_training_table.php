@@ -14,7 +14,16 @@ class CreateTrainingTable extends Migration
     public function up()
     {
         Schema::create('training', function (Blueprint $table) {
-            $table->id();
+            $table->bigIncrements('training_id');
+            // Definisi Foreign Key Manual (Standar Laravel 7)
+            $table->foreignId('topik_id')->references('topik_id')->on('topik');
+            $table->foreignId('trainer_id')->references('trainer_id')->on('trainer');
+            $table->string('kode_training')->unique();
+            $table->string('nama_training');
+            $table->text('deskripsi');
+            $table->decimal('harga', 15, 2);
+            $table->integer('kuota');
+            $table->enum('status', ['tersedia', 'penuh', 'selesai'])->default('tersedia');
             $table->timestamps();
         });
     }

@@ -14,7 +14,11 @@ class CreateMateriTable extends Migration
     public function up()
     {
         Schema::create('materi', function (Blueprint $table) {
-            $table->id();
+            $table->bigIncrements('materi_id');
+            $table->foreignId('training_id')->references('training_id')->on('training');
+            $table->string('judul_materi');
+            $table->string('file_materi');
+            $table->text('keterangan')->nullable();
             $table->timestamps();
         });
     }
